@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d5fd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Steady Strong 12 Weeks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}
+/* Layout: one column, tabbed; the week shown as a timetable like the student's own */
+:root{--bg:#f2f5f7;--card:#ffffff;--ink:#14222e;--soft:#526675;--line:#d5dee5;--accent:#1d5fd1;--on:#ffffff;
+--walk:#c9f1e8;--gym:#ffd0c7;--home:#e0d6ff;--prep:#ffe6a3;--rest:#e8edf0;--bad:#b3261e;--badbg:#fdecea;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171f;--card:#172430;--ink:#e8f0f5;--soft:#9fb3c2;--line:#2b3d4c;--accent:#7fadff;--on:#0e171f;--walk:#164a40;--gym:#5c2a22;--home:#352c63;--prep:#594612;--rest:#223341;--bad:#ffb4ab;--badbg:#40201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171f;--card:#172430;--ink:#e8f0f5;--soft:#9fb3c2;--line:#2b3d4c;--accent:#7fadff;--on:#0e171f;--walk:#164a40;--gym:#5c2a22;--home:#352c63;--prep:#594612;--rest:#223341;--bad:#ffb4ab;--badbg:#40201d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(30px,8vw,46px)/1.05 var(--fd);margin:0;text-wrap:balance}
+h2{font:800 22px/1.2 var(--fd);margin:14px 0 0}
+h3{font:600 17px/1.25 var(--fd);margin:0}
+p{margin:0;max-width:68ch}ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+.soft{color:var(--soft)}.small{font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:11}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+button{font:700 14px var(--fb);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.danger{background:var(--badbg);border-color:var(--bad)}.danger h3{color:var(--bad)}
+.week{display:flex;flex-direction:column;gap:6px}
+.day{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:stretch}
+.day>b{font:800 14px var(--fd);align-self:center}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.slot{border-radius:9px;padding:8px 10px;flex:1 1 150px;font-size:13px;line-height:1.35}
+.slot strong{display:block;font-size:14px}
+.walk{background:var(--walk)}.gym{background:var(--gym)}.home{background:var(--home)}.prep{background:var(--prep)}.rest{background:var(--rest)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px}
+.ex svg{width:100%;height:auto;background:var(--bg);border-radius:10px}
+.dose{display:inline-block;background:var(--prep);border-radius:7px;padding:3px 9px;font-weight:700;align-self:flex-start;font-variant-numeric:tabular-nums}
+a{color:var(--accent);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+label.check{display:flex;gap:10px;align-items:center;padding:6px 0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fields label,.wide{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}
+input[type=number],textarea{font:16px var(--fb);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px;width:100%}
+#weeks button{min-width:58px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:8px">
+<h1>Steady Strong, 12 weeks</h1>
+<p class="soft">Built around your timetable: 4 walks, 2 strength sessions, 2 cooking sessions. Sun 29 Nov 2026 to Sat 20 Feb 2027.</p>
+</header>
+<nav aria-label="Plan sections">
+<button data-tab="week">My week</button><button data-tab="gym">Wed gym</button><button data-tab="home">Mon home</button><button data-tab="food">Food</button><button data-tab="track">Tracker</button>
+</nav>
+
+<section id="s-week">
+<div class="panel danger">
+<h3>Before your first strength session</h3>
+<ul>
+<li>If you take warfarin, tell your doctor or INR clinic you are starting strength training and trying to lose weight. Ask if you are cleared to lift, and about your platelet count. Weight and diet changes can change your warfarin dose, so ask when to recheck INR.</li>
+<li><b>High LDL cholesterol needs a doctor.</b> Malaysian guidance treats 4.9 mmol/L or more as high risk. Don't wait 3 months to be seen. Ask about cholesterol medicine and about inherited high cholesterol. Food and walking help but may not be enough. Some statins raise INR, so INR is checked before starting and during treatment.</li>
+<li>Skip training if your INR is above your target range, you feel unwell, or you hit your head.</li>
+<li>No ibuprofen, mefenamic acid or aspirin unless your doctor prescribed it. Ask before any painkiller, supplement, jamu or herbal drink.</li>
+</ul>
+</div>
+<div class="panel danger">
+<h3>Stop and get help</h3>
+<p><b>Call 999:</b> chest pain, hard or fast breathing, sudden severe headache, seizure, fainting, vision loss, numbness, weakness, slurred speech, or heavy bleeding.</p>
+<p><b>Go to A&amp;E now:</b> any knock to the head, vomiting or coughing blood, a nosebleed lasting over 10 minutes, or one arm or leg that is swollen, warm or discoloured.</p>
+<p><b>Call your doctor the same day:</b> red or brown urine, black stool, large or spreading bruises, bleeding that keeps restarting, much heavier periods, sudden back pain, or a tight, very painful muscle (go to A&amp;E if severe or worsening).</p>
+</div>
+<h2>Your week</h2>
+<div class="week">
+<div class="day"><b>Sun</b><div class="slots"><div class="slot walk"><strong>10k+ step walk</strong>After class ends at 4pm</div></div></div>
+<div class="day"><b>Mon</b><div class="slots"><div class="slot home"><strong>Home workout, 35 min</strong>7:30 to 8:05am, before your 9am meeting. Or 10:15am if you're home.</div><div class="slot rest"><strong>No walk</strong>Class until 6pm</div></div></div>
+<div class="day"><b>Tue</b><div class="slots"><div class="slot prep"><strong>Cook batch B</strong>After 1pm, for Wed to Fri</div><div class="slot walk"><strong>10k+ step walk</strong>Later afternoon or evening</div></div></div>
+<div class="day"><b>Wed</b><div class="slots"><div class="slot gym"><strong>Gym, 5:00 to 6:25pm</strong>Leave at 6:25 for your 7pm bus</div><div class="slot rest"><strong>Normal steps</strong>6 to 7k</div></div></div>
+<div class="day"><b>Thu</b><div class="slots"><div class="slot rest"><strong>Rest</strong>Class until 6pm</div></div></div>
+<div class="day"><b>Fri</b><div class="slots"><div class="slot walk"><strong>10k+ step walk</strong>Evening</div></div></div>
+<div class="day"><b>Sat</b><div class="slots"><div class="slot prep"><strong>Cook batch A</strong>For Sun to Tue</div><div class="slot walk"><strong>10k+ step walk</strong>Evening</div></div></div>
+</div>
+<h2>The 3 phases</h2>
+<div class="panel scroll"><table>
+<tr><th>Weeks</th><th>Strength</th><th>Walk days</th></tr>
+<tr><td><b>1 to 4</b><br>Learn</td><td>2 sets. Stop with 3 good reps still left in you.</td><td>Build to 9 to 10k</td></tr>
+<tr><td><b>5 to 8</b><br>Build</td><td>3 sets. Add reps. Keep 2 to 3 reps left.</td><td>10k</td></tr>
+<tr><td><b>9 to 12</b><br>Progress</td><td>3 sets. Move up one small weight when all sets reach the top reps cleanly.</td><td>10 to 12k if comfortable</td></tr>
+</table></div>
+<div class="panel"><h3>What 12 weeks can do</h3><p>If you are consistent, a slow loss of about 0.25 to 0.5 kg a week is a sensible aim, if you have weight to lose. Ask a doctor or dietitian to confirm that. Expect to lift more and feel steadier first. Shoulder shape comes slowly and keeps improving after week 12.</p>
+<p class="small soft">If you fast for Ramadan (expected from about 8 Feb 2027, subject to moon sighting), ask your clinic about warfarin timing and training beforehand.</p></div>
+</section>
+
+<section id="s-gym" hidden>
+<div class="panel"><h3>Wednesday, in order</h3>
+<p><b>5:00</b> Warm up 8 min: march on the spot 2 min, arm circles, 10 sit-to-stands, 10 wall push-ups.<br><b>5:08</b> Exercises 1 to 7, resting 60 to 90 seconds between sets.<br><b>6:15</b> Gentle stretch, put weights back.<br><b>6:25</b> Leave for the bus. Running short? Drop exercise 7, then 6.</p>
+<p><b>Safety rules:</b> breathe out as you push or pull and never hold your breath. No maximum lifts and no going to failure. Keep weights away from your head and face. Ask gym staff to check your setup the first time. No barbell bench for now.</p>
+<p class="small soft">5 kg is often too heavy for raises and flys. Use 1 to 3 kg dumbbells, or filled water bottles. If 5 kg feels hard on any move before 8 clean reps, go lighter.</p></div>
+<div class="row"><span class="small"><b>Phase:</b></span><span class="row phases"></span><button class="motion"></button></div>
+<div class="grid" id="g-gym"></div>
+<div class="panel"><h3>Your road to the bench press</h3><ol>
+<li>Wall push-up, 3 sets of 12</li><li>Push-up on a sturdy table, 3 sets of 10</li><li>Machine chest press with a little more weight than week 1</li><li>Push-up on a lower, stable surface</li><li>Light dumbbell or bar bench, only after your doctor agrees, with a spotter and safety arms. This may come after week 12, and that is fine.</li></ol></div>
+</section>
+
+<section id="s-home" hidden>
+<div class="panel"><h3>Monday, about 35 minutes</h3><p>Warm up 5 min, then do the 7 moves with 45 to 60 seconds rest. You need a sturdy table, a chair against a wall, a backpack with books and two water bottles. Same breathing rules as the gym. No jumping.</p></div>
+<div class="row"><span class="small"><b>Phase:</b></span><span class="row phases"></span><button class="motion"></button></div>
+<div class="grid" id="g-home"></div>
+</section>
+
+<section id="s-food" hidden>
+<div class="panel danger"><h3>The warfarin rule: keep it steady</h3>
+<p>Vitamin K affects how warfarin works. You don't need to start greens to lose weight. If you rarely eat them, don't suddenly add a lot, and don't swing from week to week. Show your clinic this menu before you switch to it.</p>
+<p><b>Avoid:</b> cranberry, grapefruit and pomegranate (including juice and capsules). <b>Ask first:</b> pomelo, mango, papaya, fish oil, turmeric or garlic pills, green tea in quantity, protein shakes, meal replacements, multivitamins, red yeast rice.</p></div>
+<h2>Cheap vegetables and protein</h2>
+<div class="panel scroll"><table>
+<tr><th>Group</th><th>Foods</th></tr>
+<tr><td><b>Lower vitamin K</b><br>everyday choices</td><td>Carrot, brinjal, pumpkin, tomato, onion, mushroom</td></tr>
+<tr><td><b>Keep the same amount weekly, or skip</b></td><td>Cabbage, long beans, cucumber with skin, bean sprouts, sawi, kangkung, tempeh, tofu, chickpeas, oats, egg yolk, cooking oil</td></tr>
+<tr><td><b>Protein</b></td><td>Dhal (lentils), chicken without skin, ikan kembung, sardines in tomato sauce, eggs, tofu</td></tr>
+</table></div>
+<h2>Each plate</h2>
+<div class="panel"><p><b>Half</b> vegetables (about 2 fists). <b>A quarter</b> protein (your palm). <b>A quarter</b> rice (about 1 fist, cooked). Drink plain water, teh O or kopi O kosong.</p></div>
+<h2>Small-fridge menu</h2>
+<div class="panel scroll"><table>
+<tr><th>Meal</th><th>Sun to Tue</th><th>Wed to Fri</th></tr>
+<tr><td><b>Breakfast</b></td><td colspan="2">Same every day: a fixed scoop of oats with banana and low-fat milk. Or wholemeal bread and 1 egg, on the same days each week.</td></tr>
+<tr><td><b>Lunch</b></td><td>Batch A chicken tomato stew, rice</td><td>Batch B pumpkin brinjal dhal, rice</td></tr>
+<tr><td><b>Dinner</b></td><td>Batch A again</td><td>Dhal, or sardines with tomato and onion</td></tr>
+<tr><td><b>Snack</b></td><td colspan="2">Banana, apple, guava or watermelon</td></tr>
+</table></div>
+<p class="small soft">Saturday: cook something simple from the same list, such as grilled or steamed fish with carrot and tomato.</p>
+<div class="grid">
+<div class="panel"><h3>Batch A: chicken tomato stew</h3><p class="small soft">6 portions. One pot, about 35 min.</p><ol><li>Soften 2 onions and garlic in 1 tbsp oil.</li><li>Add about 600 g skinless chicken and brown it.</li><li>Add 4 tomatoes, 3 carrots, a splash of water, pepper and a little salt.</li><li>Simmer 25 min until the chicken is cooked through.</li></ol></div>
+<div class="panel"><h3>Batch B: pumpkin brinjal dhal</h3><p class="small soft">About 6 portions. One pot, about 35 min.</p><ol><li>Rinse 2 cups dhal. Boil in about 6 cups water for 15 min.</li><li>Add cubed pumpkin, 2 brinjals, 2 tomatoes.</li><li>Simmer 15 min until soft.</li><li>Fry onion and curry powder in 1 tbsp oil and stir in. No santan.</li></ol></div>
+</div>
+<div class="panel"><h3>Food safety with one small fridge</h3><ul><li>Store 2 or 3 flat tubs of stew or dhal, not 6 meal boxes.</li><li>Cook rice fresh each day.</li><li>Cool food and refrigerate within 2 hours. Eat within 3 days. Reheat until steaming.</li></ul></div>
+<div class="panel"><h3>Weekly shopping list</h3><p>Rice, oats, dhal, bananas and other fruit, onions, garlic, tomatoes, carrots, brinjal, pumpkin, about 600 g chicken, 1 to 2 cans sardines, eggs, wholemeal bread, low-fat milk, curry powder, a small bottle of oil. Buy whole vegetables at the market and skip anything already at home.</p></div>
+<div class="panel"><h3>To lower LDL</h3><div class="scroll"><table>
+<tr><th>Cut down</th><th>Swap to</th></tr>
+<tr><td>Fried food, keropok</td><td>Boiled, steamed, grilled, stewed</td></tr>
+<tr><td>Santan gravy, ghee, butter</td><td>Clear soup, tomato gravy, dhal</td></tr>
+<tr><td>Sausage, nuggets, skin, organ meat</td><td>Fish, skinless chicken, lentils</td></tr>
+<tr><td>Sweet drinks, kuih, instant noodles</td><td>Water, kosong drinks, fruit, rice portion</td></tr>
+</table></div><p class="small">Eating out on campus: choose rice with one grilled or steamed protein and a vegetable, gravy on the side.</p></div>
+</section>
+
+<section id="s-track" hidden>
+<div class="panel"><h3>Tick off your week</h3><div class="row" id="weeks"></div>
+<p class="small soft" id="save">Entries are saved on this device only.</p>
+<div id="checks"></div>
+<div class="fields">
+<label for="weight">Weight (kg)<input type="number" step="0.1" id="weight" inputmode="decimal"></label>
+<label for="waist">Waist (cm)<input type="number" step="0.5" id="waist" inputmode="decimal"></label>
+<label for="inr">INR, if tested<input type="number" step="0.1" id="inr" inputmode="decimal"></label>
+</div>
+<label class="wide" for="notes">Weights and reps, soreness, bruises<textarea id="notes" rows="4" maxlength="2000" placeholder="e.g. Row 5 kg, 2 x 10"></textarea></label>
+<div class="row"><button id="backup">Download backup</button><label class="small" for="restore"><b>Restore:</b> <input type="file" id="restore" accept=".json,application/json"></label></div>
+<p class="small soft">Weigh once a week, same day, same time. Aim for most ticks, not all. If you miss a session, carry on with the next one.</p>
+</div>
+<div class="panel"><h3>Your 12 weeks</h3><div class="scroll"><table id="sum"></table></div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- figures: pose = {h:head, f:front lines, b:back lines, w:weights, m:machine} ---------- */
+const stand={h:[100,28],f:[[[100,48],[97,90],[100,118],[98,146],[110,146]]]};
+const P=(h,f,w=[],b=[],m=[])=>({h,f,w,b,m});
+const bench='<path d="M40 114H80M46 114V148M74 114V148"/>';
+const chair='<path d="M48 70V148M48 114H82M80 114V148"/>';
+const seatF='<path d="M74 114H126M82 114V148M118 114V148"/>';
+const frontLegs=[[[90,92],[110,92]]];
+const raise=(t)=>P([100,30],[[[100,50],[100,92]],[[86,146],[90,119],[100,92],[110,119],[114,146]],
+ t?[[40,56],[62,53],[84,50],[116,50],[138,53],[160,56]]:[[76,94],[78,72],[84,50],[116,50],[122,72],[124,94]]],
+ t?[[40,56],[160,56]]:[[76,94],[124,94]]);
+const sLegs=[[[76,146],[78,120],[90,108],[110,108],[122,120],[124,146]]];
+const EX={
+gym:[
+{n:"Machine chest press",d:["2 × 10","3 × 8–12","3 × 12"],muscle:"Chest, front of shoulders, back of arms",
+ steps:["Set the seat so the handles are level with mid chest. Start on the lightest plate.","Back against the pad. Push forward as you breathe out.","Stop before elbows lock. Return slowly."],easy:"Too heavy with the lightest plate? Do wall push-ups.",
+ prop:'<path d="M70 58V114H104M82 114V148M160 148V34"/>',kind:"grip",
+ a:P([82,52],[[[80,70],[82,108],[118,110],[120,146],[132,146]],[[80,72],[70,92],[96,86]]],[[96,86]],[],[[[160,38],[96,86]]]),
+ b:P([82,52],[[[80,70],[82,108],[118,110],[120,146],[132,146]],[[80,72],[108,82],[134,76]]],[[134,76]],[],[[[160,38],[134,76]]])},
+{n:"Seated dumbbell shoulder press",d:["2 × 8","3 × 8–10","3 × 10–12"],muscle:"Shoulders",
+ steps:["Sit with back supported. Hold weights beside your shoulders.","Breathe out and press up and slightly in. Don't arch your back.","Lower slowly to ear height."],easy:"Fewer than 8 clean reps with 5 kg? Use lighter ones.",prop:seatF,
+ a:P([100,42],[[[100,62],[100,108]],...sLegs,[[64,54],[64,80],[84,62],[116,62],[136,80],[136,54]]],[[64,54],[136,54]]),
+ b:P([100,42],[[[100,62],[100,108]],...sLegs,[[82,14],[72,38],[84,62],[116,62],[128,38],[118,14]]],[[82,14],[118,14]])},
+{n:"One-arm dumbbell row",d:["2 × 10 each","3 × 10–12 each","3 × 12 each"],muscle:"Back and back of shoulders",
+ steps:["Place one hand on a bench, back flat, knees soft.","Pull the weight toward your hip, elbow close to your body.","Lower until the arm is straight. Switch sides."],easy:"Back tired? Kneel one knee on the bench.",prop:'<path d="M104 108H168M114 108V148M160 108V148"/>',
+ a:P([134,73],[[[118,80],[70,92],[62,118],[66,146],[78,146]],[[114,82],[114,106],[114,126]]],[[114,126]],[[[70,92],[84,118],[90,146]],[[118,80],[126,94],[130,108]]]),
+ b:P([134,73],[[[118,80],[70,92],[62,118],[66,146],[78,146]],[[114,82],[86,74],[102,96]]],[[102,96]],[[[70,92],[84,118],[90,146]],[[118,80],[126,94],[130,108]]])},
+{n:"Dumbbell lateral raise",d:["2 × 10","3 × 12","3 × 12–15"],muscle:"Side of shoulders, for the sharper look",
+ steps:["Stand tall, light weights by your sides, elbows slightly bent.","Raise out to the sides, no higher than your shoulders.","Lower over 2 seconds. Don't swing or shrug."],easy:"Use 1 kg or bottles, or bend elbows more.",prop:"",a:raise(0),b:raise(1)},
+{n:"Goblet squat to bench",d:["2 × 10","3 × 10–12","3 × 12"],muscle:"Thighs and bottom",
+ steps:["Stand in front of a bench, hold one weight at your chest.","Sit hips back and down until you lightly touch the bench.","Push through your whole foot to stand, breathing out."],easy:"Do it with no weight.",prop:bench,
+ a:P([100,28],[[[98,48],[95,90],[100,118],[96,146],[108,146]],[[98,50],[104,70],[114,56]]],[[116,55]]),
+ b:P([100,52],[[[90,70],[66,108],[104,115],[96,146],[108,146]],[[90,72],[98,92],[110,78]]],[[112,77]])},
+{n:"Dumbbell Romanian deadlift",d:["2 × 8","3 × 10","3 × 10–12"],muscle:"Back of thighs and bottom",
+ steps:["Stand with a weight in each hand, knees slightly bent.","Push hips back, back flat, weights sliding close to your legs.","Stop around knee height, then squeeze your bottom to stand."],easy:"Practise without weight, touching a wall behind with your hips.",prop:"",
+ a:P([100,28],[[...stand.f[0]],[[99,50],[102,72],[104,94]]],[[104,96]]),
+ b:P([131,64],[[[114,74],[72,94],[97,119],[98,146],[110,146]],[[113,76],[112,98],[111,116]]],[[111,118]])},
+{n:"Seated reverse fly",d:["2 × 10","2 × 12","3 × 12"],muscle:"Back of shoulders and upper back",
+ steps:["Sit on the bench edge and lean forward, back flat.","With very light weights, open your arms out wide, elbows soft.","Squeeze your shoulder blades, then lower slowly."],easy:"No weights at all is fine at first.",prop:seatF,
+ a:P([100,62],[[[100,80],[100,108]],...sLegs,[[92,124],[78,104],[82,80],[118,80],[122,104],[108,124]]],[[92,124],[108,124]]),
+ b:P([100,62],[[[100,80],[100,108]],...sLegs,[[38,86],[58,78],[82,80],[118,80],[142,78],[162,86]]],[[38,86],[162,86]])}
+],
+home:[
+{n:"Incline push-up",d:["2 × 6–8","3 × 8–10","3 × 10–12"],muscle:"Chest, shoulders, arms",
+ steps:["Hands on a heavy table pushed against a wall. Body in a straight line.","Bend elbows and bring your chest toward the edge.","Push away, breathing out."],easy:"Start with hands on the wall.",prop:'<path d="M126 92H180M138 92V148M174 92V148M190 20V148"/>',
+ a:P([116,52],[[[105,66],[75,104],[40,146],[48,148]],[[105,68],[118,80],[128,90]]]),
+ b:P([133,70],[[[119,81],[83,111],[40,146],[48,148]],[[117,83],[104,94],[128,90]]])},
+{n:"Chair sit-to-stand",d:["2 × 10","3 × 12","3 × 12–15"],muscle:"Thighs and bottom",
+ steps:["Chair against a wall. Feet shoulder width.","Sit back slowly until you touch the seat.","Stand up without rocking."],easy:"Use a higher seat. Later, hug the backpack.",prop:chair,
+ a:P([100,28],[[[98,48],[95,90],[100,118],[96,146],[108,146]],[[98,50],[112,68],[130,66]]]),
+ b:P([100,52],[[[90,70],[66,108],[104,115],[96,146],[108,146]],[[90,72],[110,82],[128,76]]])},
+{n:"Glute bridge",d:["2 × 10","3 × 12","3 × 15"],muscle:"Bottom and back of thighs",
+ steps:["Lie on your back, knees bent, feet flat.","Squeeze your bottom and lift hips into a straight line.","Pause 1 second and lower."],easy:"Lift only halfway.",prop:"",
+ a:P([40,138],[[[55,143],[100,143],[124,114],[132,146],[142,146]],[[57,144],[76,146],[96,146]]]),
+ b:P([40,138],[[[55,143],[98,120],[128,112],[132,146],[142,146]],[[57,144],[76,146],[96,146]]])},
+{n:"Backpack row",d:["2 × 10","3 × 12","3 × 15"],muscle:"Back",
+ steps:["Hold a loaded backpack, hips back, back flat.","Pull it toward your stomach.","Lower slowly."],easy:"Take books out.",prop:"",kind:"bag",
+ a:P([132,66],[[[116,76],[78,96],[100,119],[96,146],[108,146]],[[115,78],[116,97],[116,114]]],[[116,122]]),
+ b:P([132,66],[[[116,76],[78,96],[100,119],[96,146],[108,146]],[[115,78],[90,74],[104,92]]],[[104,100]])},
+{n:"Water bottle lateral raise",d:["2 × 12","3 × 12–15","3 × 15"],muscle:"Side of shoulders",
+ steps:["A bottle in each hand, elbows slightly bent.","Raise to shoulder height.","Lower slowly without swinging."],easy:"Half fill the bottles.",prop:"",kind:"bottle",a:raise(0),b:raise(1)},
+{n:"Dead bug",d:["2 × 5 each side","3 × 6 each side","3 × 8 each side"],muscle:"Stomach and posture",
+ steps:["Lie on your back, arms up, knees bent over hips.","Slowly reach one arm back and the opposite leg out.","Return, switch sides. Keep your lower back on the floor and keep breathing."],easy:"Move only the legs.",prop:"",
+ a:P([42,137],[[[58,143],[108,143]],[[60,142],[61,119],[62,96]],[[108,143],[110,112],[140,112]]],[],[[[62,142],[70,119],[72,98]],[[108,143],[118,114],[146,116]]]),
+ b:P([42,137],[[[58,143],[108,143]],[[60,142],[36,128],[15,125]],[[108,143],[140,134],[174,132]]],[],[[[62,142],[70,119],[72,98]],[[108,143],[118,114],[146,116]]])},
+{n:"Supported reverse lunge",d:["2 × 6 each","3 × 8 each","3 × 10 each"],muscle:"Thighs, bottom, balance",
+ steps:["Hold a sturdy chair back for balance.","Step one foot back and lower only as far as is comfortable.","Push through the front foot to return."],easy:"Make the dip smaller.",prop:'<path d="M138 74V148M138 112H168M166 112V148"/>',
+ a:P([100,28],[[[100,48],[98,90],[103,118],[106,146],[117,146]],[[100,50],[118,68],[137,76]]],[],[[[98,90],[99,118],[96,146]]]),
+ b:P([93,43],[[[91,63],[85,104],[112,118],[108,146],[119,146]],[[92,65],[114,80],[137,78]]],[],[[[85,104],[72,136],[46,142]]])}
+]};
+const mix=(a,b,t)=>Array.isArray(a)?a.map((v,i)=>mix(v,b[i],t)):a+(b-a)*t;
+const lines=(ls,c,w)=>ls.map(l=>`<polyline points="${l.join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+function body(e,p,op){
+ const k=e.kind;
+ const wt=(p.w||[]).map(([x,y])=>k==="bag"?`<rect x="${x-11}" y="${y-9}" width="22" height="19" rx="5" fill="var(--accent)"/>`:k==="bottle"?`<rect x="${x-3.5}" y="${y-3}" width="7" height="14" rx="2" fill="var(--accent)"/>`:`<circle cx="${x}" cy="${y}" r="${k==="grip"?3.5:6}" fill="var(--accent)"/>`).join("");
+ return `<g opacity="${op}">${lines(p.m||[],"var(--soft)",3)}${lines(p.b||[],"var(--soft)",5)}${lines(p.f,"var(--ink)",6)}<circle cx="${p.h[0]}" cy="${p.h[1]}" r="10" fill="var(--ink)"/>${wt}</g>`;
+}
+function frame(e,t){const p={};for(const k of ["h","f","b","m","w"])p[k]=mix(e.a[k]||[],e.b[k]||[],t);return p}
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,phase=Math.min(2,Math.max(0,Math.floor((Date.now()-new Date("2026-11-29T00:00:00+08:00"))/(28*864e5))));
+const figs=[];
+for(const key of ["gym","home"]){
+ $("#g-"+key).innerHTML=EX[key].map((e,i)=>`<article class="panel ex"><h3>${i+1}. ${e.n}</h3><svg viewBox="0 0 200 156" role="img" aria-label="${e.n} movement demonstration"><g stroke="var(--line)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M6 151H194"/>${e.prop}</g><g class="fig"></g></svg><span class="dose" data-ex="${key}-${i}"></span><p class="small soft">Works: ${e.muscle}</p><ol>${e.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p class="small"><b>Easier:</b> ${e.easy}</p><a class="small" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+" beginner form")}">Search video demos</a></article>`).join("");
+ $$("#g-"+key+" .fig").forEach((g,i)=>figs.push({g,e:EX[key][i],sec:key}));
+}
+function draw(now){
+ const c=(now%3600)/3600,t=c<.1?0:c<.45?(1-Math.cos((c-.1)/.35*Math.PI))/2:c<.58?1:(1+Math.cos((c-.58)/.42*Math.PI))/2;
+ for(const f of figs){if($("#s-"+f.sec).hidden)continue;
+  f.g.innerHTML=playing?body(f.e,frame(f.e,t),1):body(f.e,f.e.a,.28)+body(f.e,f.e.b,1);}
+}
+function loop(n){if(playing)draw(n);requestAnimationFrame(loop)}
+function ui(){
+ $$(".motion").forEach(b=>b.textContent=playing?"Pause animations":"Play animations");
+ $$(".phases").forEach(d=>d.innerHTML=["Weeks 1–4","Weeks 5–8","Weeks 9–12"].map((n,i)=>`<button data-p="${i}" aria-pressed="${i===phase}">${n}</button>`).join(""));
+ $$(".dose").forEach(s=>{const [k,i]=s.dataset.ex.split("-");s.textContent="Sets × reps: "+EX[k][i].d[phase]});
+ draw(0);
+}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.tab){show(b.dataset.tab);try{history.replaceState(null,"","#"+b.dataset.tab)}catch{}}
+ if(b.dataset.p){phase=+b.dataset.p;ui()}
+ if(b.classList.contains("motion")){playing=!playing;ui()}
+ if(b.dataset.wk){cur=b.dataset.wk;fill()}
+});
+function show(n){if(!$("#s-"+n))n="week";$$("section").forEach(s=>s.hidden=s.id!=="s-"+n);$$("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===n));draw(0)}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+/* ---------- tracker ---------- */
+const ITEMS=[["sun","Sun walk"],["mon","Mon home workout"],["tue","Tue walk"],["wed","Wed gym"],["fri","Fri walk"],["sat","Sat walk"],["prepA","Cooked batch A"],["prepB","Cooked batch B"]];
+const IDS=["weight","waist","inr","notes"];
+let data={},cur="w"+String(Math.min(12,Math.max(1,Math.floor((Date.now()-new Date("2026-11-29T00:00:00+08:00"))/(7*864e5))+1))).padStart(2,"0"),col=null,ready=false;
+const wk=i=>"w"+String(i).padStart(2,"0");
+$("#checks").innerHTML=ITEMS.map(([k,n])=>`<label class="check" for="c-${k}"><input type="checkbox" id="c-${k}" data-k="${k}">${n}</label>`).join("");
+function summary(){
+ $("#sum").innerHTML="<tr><th>Week</th><th>Done</th><th>Kg</th><th>Waist</th><th>INR</th></tr>"+Array.from({length:12},(_,i)=>{const d=data[wk(i+1)]||{},n=ITEMS.filter(([k])=>d[k]===true).length;const v=x=>{const s=parseFloat(d[x]);return isFinite(s)?s:"–"};return `<tr><td>${i+1}</td><td>${n} / ${ITEMS.length}</td><td>${v("weight")}</td><td>${v("waist")}</td><td>${v("inr")}</td></tr>`}).join("");
+}
+function fill(){
+ $("#weeks").innerHTML=Array.from({length:12},(_,i)=>`<button data-wk="${wk(i+1)}" aria-pressed="${wk(i+1)===cur}">Wk ${i+1}</button>`).join("");
+ const d=data[cur]||{};ITEMS.forEach(([k])=>$("#c-"+k).checked=d[k]===true);
+ IDS.forEach(k=>{const el=$("#"+k);el.value=d[k]??""});summary();
+}
+function lock(v){$$("#checks input,.fields input,#notes").forEach(e=>e.disabled=v)}
+const msg=t=>$("#save").textContent=t,KEY="ssw";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));msg("Saved on this device only.")}catch{msg("This browser can't save. Turn off private browsing, then try again.")}}
+document.addEventListener("input",ev=>{const el=ev.target,k=el.dataset.k||(IDS.includes(el.id)?el.id:null);if(!k)return;
+ data[cur]={...data[cur],[k]:el.type==="checkbox"?el.checked:el.value};summary();save()});
+function clean(o){const out={};for(let i=1;i<=12;i++){const s=o&&o[wk(i)];if(!s||typeof s!=="object")continue;const d={};
+ ITEMS.forEach(([k])=>{if(s[k]===true)d[k]=true});
+ IDS.forEach(k=>{if(typeof s[k]!=="string")return;if(k==="notes")d[k]=s[k].slice(0,2000);else if(isFinite(parseFloat(s[k])))d[k]=String(parseFloat(s[k]))});out[wk(i)]=d}return out}
+$("#backup").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="steady-strong-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$("#restore").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;
+ try{const d=clean(JSON.parse(await f.text()));if(!Object.keys(d).length)throw 0;data={...data,...d};save();fill();msg("Backup restored.")}catch{msg("That file isn't a Steady Strong backup.")}ev.target.value=""});
+function boot(){try{data=clean(JSON.parse(localStorage.getItem(KEY)))}catch{data={}}fill();msg("Entries are saved on this device only.")}
+show(location.hash.slice(1));ui();requestAnimationFrame(loop);boot();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+
+</body>
+</html>
